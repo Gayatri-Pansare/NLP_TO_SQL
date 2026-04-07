@@ -1,0 +1,100 @@
+{
+  "score": 8,
+  "total": 10,
+  "results": [
+    {
+      "id": 1,
+      "question": "How many patients do we have?",
+      "category": "Patients",
+      "status": "PASS",
+      "sql": "SELECT COUNT(*) AS total_patients FROM patients",
+      "row_count": 1,
+      "issues": []
+    },
+    {
+      "id": 2,
+      "question": "List all doctors and their specializations",
+      "category": "Doctors",
+      "status": "PASS",
+      "sql": "SELECT name, specialization, department FROM doctors ORDER BY name",
+      "row_count": 30,
+      "issues": []
+    },
+    {
+      "id": 3,
+      "question": "Show me appointments for last month",
+      "category": "Appointments",
+      "status": "FAIL",
+      "sql": null,
+      "row_count": null,
+      "issues": [
+        "API error: no_sql_generated"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "Which doctor has the most appointments?",
+      "category": "Doctors",
+      "status": "PASS",
+      "sql": "SELECT d.name, COUNT(a.id) AS appointment_count FROM doctors d JOIN appointments a ON d.id = a.doctor_id GROUP BY d.id, d.name ORDER BY appointment_count DESC LIMIT 1",
+      "row_count": 1,
+      "issues": []
+    },
+    {
+      "id": 5,
+      "question": "What is the total revenue?",
+      "category": "Financial",
+      "status": "PASS",
+      "sql": "SELECT ROUND(SUM(total_amount), 2) AS total_revenue FROM invoices",
+      "row_count": 1,
+      "issues": []
+    },
+    {
+      "id": 6,
+      "question": "Show revenue by doctor",
+      "category": "Financial",
+      "status": "PASS",
+      "sql": "SELECT d.name, ROUND(SUM(i.total_amount), 2) AS total_revenue FROM doctors d JOIN appointments a ON d.id = a.doctor_id JOIN invoices i ON a.patient_id = i.patient_id GROUP BY d.name ORDER BY total_revenue DESC",
+      "row_count": 15,
+      "issues": []
+    },
+    {
+      "id": 7,
+      "question": "How many cancelled appointments last quarter?",
+      "category": "Appointments",
+      "status": "FAIL",
+      "sql": null,
+      "row_count": null,
+      "issues": [
+        "API error: no_sql_generated"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "Top 5 patients by spending",
+      "category": "Financial",
+      "status": "PASS",
+      "sql": "SELECT p.first_name, p.last_name, ROUND(SUM(i.total_amount), 2) AS total_spending FROM patients p JOIN invoices i ON p.id = i.patient_id GROUP BY p.id, p.first_name, p.last_name ORDER BY total_spending DESC LIMIT 5",
+      "row_count": 5,
+      "issues": []
+    },
+    {
+      "id": 9,
+      "question": "Average treatment cost by specialization",
+      "category": "Treatments",
+      "status": "PASS",
+      "sql": "SELECT d.specialization, ROUND(AVG(t.cost), 2) AS avg_cost FROM treatments t JOIN appointments a ON a.id = t.appointment_id JOIN doctors d ON d.id = a.doctor_id GROUP BY d.specialization ORDER BY avg_cost DESC",
+      "row_count": 5,
+      "issues": []
+    },
+    {
+      "id": 10,
+      "question": "Which city has the most patients?",
+      "category": "Patients",
+      "status": "PASS",
+      "sql": "SELECT city, COUNT(*) AS patient_count FROM patients GROUP BY city ORDER BY patient_count DESC LIMIT 1",
+      "row_count": 1,
+      "issues": []
+    }
+  ]
+}

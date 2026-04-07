@@ -5,8 +5,9 @@ Ask questions in plain English and get results from a clinic database — no SQL
 
 ## LLM Provider
 
-This project uses **Google Gemini** (`gemini-2.5-flash`) via `GeminiLlmService`.  
-Get a free API key at: https://aistudio.google.com/apikey
+<!-- This project uses **Google Gemini** (`gemini-2.5-flash`) via `GeminiLlmService`. -->  
+This Project uses **Grok API**(`llama-3.3-70b-versatile`)
+<!--Get a free API key at: https://aistudio.google.com/apikey-->
 
 ---
 
@@ -53,10 +54,10 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```
-GOOGLE_API_KEY=your-gemini-api-key-here
+GROQ_API_KEY=your-grok-api-key-here
 ```
 
-You can get a free key at https://aistudio.google.com/apikey.
+You can get a free key at https://console.groq.com/keys.
 
 ### 5. Create the database
 
@@ -185,11 +186,11 @@ Parse response → JSON returned to user
 ## Database Schema
 
 The clinic database has 5 tables:
-- **patients** — 200 patients across 10 cities
-- **doctors** — 15 doctors across 5 specializations
-- **appointments** — 500 appointments over the past 12 months
-- **treatments** — 350 treatments linked to completed appointments
-- **invoices** — 300 invoices with mixed payment statuses
+- **patients** — 400 patients across 10 cities
+- **doctors** — 30 doctors across 5 specializations
+- **appointments** — 1000 appointments over the past 12 months
+- **treatments** — 625 treatments linked to completed appointments
+- **invoices** — 600 invoices with mixed payment statuses
 
 ---
 
